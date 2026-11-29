@@ -167,6 +167,13 @@ if __name__ == "__main__":
     os.makedirs(converted_folder, exist_ok=True)
     os.makedirs(temp_folder, exist_ok=True)
 
+    print("=====================================")
+    print("------FLAC Block Size Converter------")
+    print("---------Converts block size---------")
+    print("-----------Preserves tags------------")
+    print("--Resizes cover art to max 640x640---")
+    print("=====================================")
+
     # Get user input for block size and compression level
     block_size = get_block_size_choice()
     compression_level = get_compression_level_choice()
@@ -191,7 +198,6 @@ if __name__ == "__main__":
 
     for rel_path, full_path in flac_list:
         print(f"=== {rel_path} ===")
-        print(f"Original Block Size: {get_block_size(full_path)}")
 
         # 1. Clear temp folder contents
         clear_temp_folder(temp_folder)
@@ -208,13 +214,17 @@ if __name__ == "__main__":
             continue
 
         FAILED_STEPS.clear()
+        
+        print(f"Original Block Size     : {get_block_size(full_path)}")
+        print(f"Output Block Size       : {block_size}")
+        print(f"Output Compression Level: {compression_level}")
 
         # 2. Export tags to temp/tags.txt
         run(["metaflac", f"--export-tags-to={tags_path}", full_path], label="export tags")
 
         # 2b. Make an array of tag names found in tags.txt
         tag_names = build_tag_array(tags_path)
-        print(f"Tags found: {len(tag_names)}")
+        print(f"Tags found              : {len(tag_names)}")
 
         # 3. Export cover art (if available) - missing cover is expected, not an error
         cover_result = run(
@@ -239,8 +249,8 @@ if __name__ == "__main__":
             identify_result2 = run(["magick", "identify", "-format", "%wx%h", cover_resized_path], label="identify resized cover")
             output_res = identify_result2.stdout.strip()
 
-            print(f"Original Cover: {original_res}")
-            print(f"Output Cover  : {output_res}")
+            print(f"Original Cover          : {original_res}")
+            print(f"Output Cover            : {output_res}")
         else:
             print("No embedded cover art found.")
 
@@ -316,3 +326,4 @@ if __name__ == "__main__":
     except ImportError:
         # Not on Windows, fall back to Enter key
         input("Press Enter to exit...")
+

@@ -1,22 +1,23 @@
 # FLAC Block Size Converter
 
-A simple script to re-encode FLAC files with a block size of 4608 while preserving metadata and album artwork for improved compatibility with the *FiiO SNOWSKY ECHO Mini* and other high-resolution digital audio players.
+A simple script to re-encode FLAC files with a block size of 2048 / 4096 / 4608 / 8192 while preserving metadata and album artwork for improved compatibility with the *FiiO SNOWSKY ECHO / ECHO Mini* and other high-resolution digital audio players.
 
 
-<img src="docs/fiio.jpeg" alt="Screenshot" height="400">
+<img src="docs/fiio_echo_mini.jpeg" alt="Screenshot" height="400">
 
 
 ### Features
   
 - Batch processes every ".flac" file in the current folder
-- Converts FLAC block size to 4608
+- Converts FLAC block size to prefered block size
 - Preserves all FLAC tags (artist, album, track number, etc.)
 - Preserves embedded cover art
 - Resizes cover art to a maximum of 640×640 (only if larger)
 - Outputs converted files to a separate "converted" folder
   
 ### Requirements
-  
+
+- [Python](https://www.python.org/)  
 - [FLAC](https://github.com/xiph/flac)
 - [ImageMagick](https://github.com/imagemagick/imagemagick)
   
@@ -25,10 +26,20 @@ A simple script to re-encode FLAC files with a block size of 4608 while preservi
 # How To Use FLAC Block Size Converter
   
 ## For Windows
+
+### Install Python3
+
+Download Python from https://www.python.org/ OR Install Python 3.14 using Winget:
+
+Open PowerShell or Command Prompt as Administrator and run:
+
+```powershell
+winget install Python.Python.3.14
+```
   
 ### Install FLAC
   
-Open PowerShell or Command Prompt as Administrator and run:
+Install FLAC using Winget:
   
 ```powershell
 winget install Xiph.FLAC
@@ -50,9 +61,9 @@ Clone the repository or download it as a ZIP and extract it.
 git clone https://github.com/praveenprasannan97/FLAC-Block-Size-Converter.git
 ```
   
-### Copy .bat file with FLAC files
+### Copy .py file with FLAC files
   
-Place the "flac_block_size_converter_windows.bat" script in the folder containing the FLAC files you want to convert.
+Place the "flac_block_size_converter_windows.py" script in the folder containing the FLAC files you want to convert.
   
 Example:
 ```text
@@ -61,19 +72,22 @@ Audio Files
 ├── Audio1.flac
 ├── Audio2.flac
 ├── Audio3.flac
-└── flac_block_size_converter_windows.bat
+├── Sub Folder
+|   ├── Audio4.flac
+|   └── Audio5.flac
+└── flac_block_size_converter_windows.py
 ```
   
 ### Run the converter
   
 ***Simply double-click:***
   
-flac_block_size_converter_windows.bat
+flac_block_size_converter_windows.py
   
 or ***open Command Prompt in the folder and run:***
   
 ```cmd
-flac_block_size_converter_windows.bat
+flac_block_size_converter_windows.py
 ```
   
 The script will automatically process every ".flac" file in the current directory.
@@ -82,10 +96,11 @@ The script will automatically process every ".flac" file in the current director
   
 Converted files are written to:
   
-converted
+Converted
   
 The original FLAC files are never modified.
   
+## Linux script is currently depricated (I'm currently working on a new python version), you can still use the depricated version, but some flac files will cause it to crash
 ## For Linux
   
 ### Install FLAC & ImageMagick
