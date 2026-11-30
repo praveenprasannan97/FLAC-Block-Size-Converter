@@ -167,12 +167,17 @@ if __name__ == "__main__":
     os.makedirs(converted_folder, exist_ok=True)
     os.makedirs(temp_folder, exist_ok=True)
 
-    print("=====================================")
-    print("------FLAC Block Size Converter------")
-    print("---------Converts block size---------")
-    print("-----------Preserves tags------------")
-    print("--Resizes cover art to max 640x640---")
-    print("=====================================")
+    print("╔══════════════════════════════════════════════╗")
+    print("║                                              ║")
+    print("║           FLAC BLOCK SIZE CONVERTER          ║")
+    print("║                                              ║")
+    print("╠══════════════════════════════════════════════╣")
+    print("║                                              ║")
+    print("║       Converts FLAC audio block sizes        ║")
+    print("║         Preserves existing metadata          ║")
+    print("║    Resizes cover art to a maximum 640x640    ║")
+    print("║                                              ║")
+    print(f"╚══════════════════════════════════════════════╝\n")
 
     # Get user input for block size and compression level
     block_size = get_block_size_choice()
@@ -209,7 +214,7 @@ if __name__ == "__main__":
         dest_flac_path = os.path.join(dest_folder, filename_no_ext + ".flac")
 
         if os.path.exists(dest_flac_path):
-            print("Skipped: already exists in Converted\n")
+            print("Skipped: file already exists in Converted\n")
             skipped_count += 1
             continue
 
@@ -326,4 +331,3 @@ if __name__ == "__main__":
     except ImportError:
         # Not on Windows, fall back to Enter key
         input("Press Enter to exit...")
-

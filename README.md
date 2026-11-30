@@ -100,7 +100,7 @@ Converted
   
 The original FLAC files are never modified.
   
-## Linux script is currently depricated (I'm currently working on a new python version), you can still use the depricated version, but some flac files will cause it to crash
+## Linux script is currently depricated (I'm currently working on a new python version), you can still use the depricated version (they are moved to folder named Depricated), but some flac files will cause it to crash
 ## For Linux
   
 ### Install FLAC & ImageMagick
