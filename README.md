@@ -134,7 +134,7 @@ Clone the repository or download it as a ZIP and extract it.
 git clone https://github.com/praveenprasannan97/FLAC-Block-Size-Converter.git
 ```
   
-### Copy .sh file with FLAC files
+### Copy .py file with FLAC files
   
 Place the "flac_block_size_converter_linux.py" script in the folder containing the FLAC files you want to convert.
   
